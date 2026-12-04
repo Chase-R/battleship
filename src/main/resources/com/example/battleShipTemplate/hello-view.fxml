@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+
+<AnchorPane prefHeight="450.0" prefWidth="1060.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.battleShipTemplate.HelloController">
+
+    <children>
+        <Button fx:id="strbtt" layoutX="30.0" layoutY="20.0" onAction="#btnStart" text="Set Up Grids" />
+
+
+
+        <Label layoutX="30.0" layoutY="70.0" text="Your Ships" />
+
+        <Label layoutX="420.0" layoutY="70.0" text="Computer — Drop Bombs Here" />
+
+        <GridPane fx:id="gpPlayer" layoutX="30.0" layoutY="100.0" />
+
+        <GridPane fx:id="gpComputer" layoutX="420.0" layoutY="100.0" />
+
+        <Label fx:id="lblMessage" layoutX="30.0" layoutY="420.0" text="Click Start to create the boards." />
+      <Button layoutX="136.0" layoutY="20.0" onAction="#comshipview" text="view com ship" />
+      <Button fx:id="rstrtbtt" layoutX="246.0" layoutY="20.0" onAction="#btn" text="Restart" visible="false" />
+      <ListView layoutX="846.0" layoutY="117.0" prefHeight="200.0" prefWidth="200.0" />
+      <Label layoutX="918.0" layoutY="70.0" text="Attacks" />
+    </children>
+</AnchorPane>
