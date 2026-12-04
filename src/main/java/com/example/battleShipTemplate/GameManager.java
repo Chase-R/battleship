@@ -1,5 +1,6 @@
 package com.example.battleShipTemplate;
 
+import java.util.ArrayList;
 import java.util.Objects;
 
 public class GameManager {
@@ -10,6 +11,7 @@ public class GameManager {
     private int Myshipsplaced = 0;
     private String win = "q";
     private boolean pos = true;
+    private ArrayList<Bombs> bombs = new ArrayList<>();
 
     public String isWin() {
         return win;

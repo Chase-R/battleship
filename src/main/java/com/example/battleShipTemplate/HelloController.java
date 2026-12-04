@@ -5,6 +5,7 @@ import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
@@ -21,6 +22,7 @@ public class HelloController {
     public Label lblMessage;
     public Button rstrtbtt;
     public Button strbtt;
+    public ListView attak;
 
     // Each board has its own array of buttons.
     private Button[][] playerBtn = new Button[10][10];
@@ -192,5 +194,9 @@ public class HelloController {
         gpComputer.getChildren().clear();
 
         lblMessage.setText("Press Start to play again.");
+    }
+
+    public void getAttack(){
+
     }
 }
