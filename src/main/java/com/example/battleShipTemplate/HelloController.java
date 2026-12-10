@@ -19,16 +19,18 @@ public class HelloController {
     public GridPane gpComputer;
 
     @FXML
-    public Label lblMessage;
     public Button rstrtbtt;
     public Button strbtt;
     public ListView attak;
+    public Label lblPlayerStatus;
+    public Label lblComputerStatus;
 
     // Each board has its own array of buttons.
     private Button[][] playerBtn = new Button[10][10];
     private Button[][] computerBtn = new Button[10][10];
     public GameManager manager = new GameManager();
     public boolean yes = false;
+    public int ship = 1;
 
 
 
@@ -46,9 +48,10 @@ public class HelloController {
 
                     @Override
                     public void handle(MouseEvent event) {
+                        int hor = 0;
 
                         if (event.getButton() != MouseButton.PRIMARY) {
-                            return;
+                            hor = 1;
                         }
 
                         Button b = (Button) event.getSource();
@@ -58,7 +61,7 @@ public class HelloController {
 
                         System.out.println(
                                 "Place ship: " + row + ", " + col);
-                        manager.placeship(row,col);
+                        manager.placeship(row,col,hor);
 
                         // TODO: Code Anything Related to Clicking on Your Board (on left side)
 
@@ -84,16 +87,17 @@ public class HelloController {
 
                         System.out.println(
                                 "Drop bomb: " + row + ", " + col);
-                        lblMessage.setText(manager.comboardtouch(row,col));
+                        lblComputerStatus.setText(manager.comboardtouch(row,col));
 
-                        if(!lblMessage.getText().equals("already hit")){
+                        if(!lblComputerStatus.getText().equals("already hit")){
                             if(!manager.isWin().equals("You") && !manager.isWin().equals("com")){
-                                lblMessage.setText(manager.meboardTouch());
+                                lblPlayerStatus.setText(manager.meboardTouch());
                             }
                         }
 
                         if(manager.isWin().equals("You") || manager.isWin().equals("com")){
-                            lblMessage.setText(manager.isWin() + " won");
+                            lblPlayerStatus.setText(manager.isWin() + " won");
+                            lblComputerStatus.setText(manager.isWin() + " won");
                             rstrtbtt.setVisible(true);
                         }
 
@@ -141,7 +145,6 @@ public class HelloController {
 
 
 
-        lblMessage.setText("Place your ships on the left board.");
 
         update();
     }
@@ -193,7 +196,6 @@ public class HelloController {
         gpPlayer.getChildren().clear();
         gpComputer.getChildren().clear();
 
-        lblMessage.setText("Press Start to play again.");
     }
 
     public void getAttack(){
